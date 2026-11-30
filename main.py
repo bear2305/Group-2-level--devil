@@ -10,9 +10,13 @@ clock = pygame.time.Clock()
 player = pygame.Rect(373,275,50,50)  # .Rect(x, y, width, height)
 player_speed = 6
 
+
+
 #home page
 h_bg = pygame.image.load("home_bg.jpeg").convert()
 h_bg = pygame.transform.smoothscale(h_bg, (width,height))
+home_btn_click = False
+game_mode = "none"
 
 
 btn1_w = width/4 #200
@@ -54,13 +58,25 @@ while running:
          #pygame.MOUSEBUTTONDOWN (click without release ) and event.button == 1 (left click) 
           elif event.type ==  pygame.MOUSEBUTTONDOWN and event.button == 1 :
              if game_state == "home_page":
-                 if btn3_rect.collidepoint(event.pos):
+                 if btn1_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) or btn3_rect.collidepoint(event.pos) :
                       # running = False
                       home_btn_click = True
+
           elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
-             if home_btn_click and btn3_rect.collidepoint(event.pos):
+             if home_btn_click and btn1_rect.collidepoint(event.pos):       #already activated on the homepage
+                 game_state="game_page"
+                 game_mode = "player1"                 
+                 home_btn_click = False
+             elif home_btn_click and btn2_rect.collidepoint(event.pos):
+                 home_btn_click = False
+                 game_state="game_page"
+                 game_mode = "player2"
+             elif home_btn_click and btn3_rect.collidepoint(event.pos):
+                 home_btn_click = False
                  running = False
-                 btn3_pressed = False
+
+
+                           
  
         
              
