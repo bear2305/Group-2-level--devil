@@ -86,7 +86,7 @@ while running:
                       # running = False
                       home_btn_click = True
              elif game_state == "game_page":
-                 if btn4_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) :
+                 if btn4_rect.collidepoint(event.pos) or btn5_rect.collidepoint(event.pos) :
                       # running = False
                       game_btn_click = True
 
@@ -109,6 +109,11 @@ while running:
              elif game_btn_click and btn4_rect.collidepoint(event.pos):
                  game_btn_click = False
                  running = False
+             elif game_btn_click and btn5_rect.collidepoint(event.pos):
+                 game_btn_click = False
+                 game_state = "home_page"
+                 game_mode = "none"
+                  
                            
  
         
