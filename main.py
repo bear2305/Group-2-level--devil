@@ -27,6 +27,19 @@ btn2 = pygame.transform.smoothscale(btn2, (btn1_w,btn1_h))
 btn3 = pygame.image.load("quit_btn.jpg").convert()
 btn3 = pygame.transform.smoothscale(btn3, (btn1_w,btn1_h))
 
+#get rect from image buttons
+btn1_rect = btn1.get_rect(topleft=(btn1_w_pos,height*0.5))   #buttons position here update with get rect
+btn2_rect = btn2.get_rect(topleft=(btn1_w_pos,height*0.67))
+btn3_rect = btn3.get_rect(topleft=(btn1_w_pos,height*0.84))
+
+
+'''
+EXAMPLE
+
+btn3_rect = btn3.get_rect(topleft=(350, 300))
+# In your draw loop:
+screen.blit(btn3, btn3_rect)
+'''
 
 
 
@@ -38,13 +51,21 @@ while running:
       for event in pygame.event.get():
           if event.type == pygame.QUIT:
              running = False
+         #pygame.MOUSEBUTTONDOWN (click without release ) and event.button == 1 (left click) 
+          elif event.type ==  pygame.MOUSEBUTTONDOWN and event.button == 1 :
+             if game_state == "home_page":
+                 if btn3_rect.collidepoint(event.pos):
+                       running = False
+             
+          
+
       
 
       if game_state == "home_page" :
           screen.blit(h_bg, (0, 0))
-          screen.blit(btn1,(btn1_w_pos,height*0.5)) #(350,300) compare to 800,600 of surface
-          screen.blit(btn2,(btn1_w_pos,height*0.67)) #400_height
-          screen.blit(btn3,(btn1_w_pos,height*0.84)) #505_height
+          screen.blit(btn1,btn1_rect) #(350,300) compare to 800,600 of surface
+          screen.blit(btn2,btn2_rect) #400_height
+          screen.blit(btn3,btn3_rect) #505_height
           pygame.display.flip()
           
              
