@@ -55,7 +55,14 @@ while running:
           elif event.type ==  pygame.MOUSEBUTTONDOWN and event.button == 1 :
              if game_state == "home_page":
                  if btn3_rect.collidepoint(event.pos):
-                       running = False
+                      # running = False
+                      home_btn_click = True
+          elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+             if home_btn_click and btn3_rect.collidepoint(event.pos):
+                 running = False
+                 btn3_pressed = False
+ 
+        
              
           
 
