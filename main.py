@@ -1,6 +1,6 @@
 import pygame
 pygame.init()
-width,height = 1500,800
+width,height = 1500,800 #old 800,600 currently 1500,800
 screen = pygame.display.set_mode((width,height))
 pygame.display.set_caption("level devil")
 clock = pygame.time.Clock()
@@ -16,6 +16,7 @@ player_speed = 6
 h_bg = pygame.image.load("home_bg.jpeg").convert()
 h_bg = pygame.transform.smoothscale(h_bg, (width,height))
 home_btn_click = False
+game_btn_click = False
 game_mode = "none"
 
 
@@ -24,9 +25,14 @@ btn1_w = width/4 #200
 btn1_h = height/6.67 #90
 btn1_w_pos = (width/2)-(btn1_w/2)
 
-btn4_w = 80
-btn4_h = 50
+btn4_w = width * 0.055
+btn4_h = height * 0.063
 btn4_w_pos = width - btn4_w
+
+btn5_w = (width * 0.10)
+btn5_h = height * 0.063
+btn5_w_pos = width  - ( btn4_w * 0.02 )  - btn5_w - btn4_w 
+
 
 btn1 = pygame.image.load("single_btn.jpg").convert()
 btn1 = pygame.transform.smoothscale(btn1, (btn1_w,btn1_h))
@@ -38,7 +44,12 @@ btn3 = pygame.image.load("quit_btn.jpg").convert()
 btn3 = pygame.transform.smoothscale(btn3, (btn1_w,btn1_h))
 
 btn4 = pygame.image.load("close_btn.jpg").convert()
-btn4 = pygame.transform.smoothscale(btn4, (80,50))
+btn4 = pygame.transform.smoothscale(btn4, (btn4_w,btn4_h))
+
+#GAME buttons
+btn5 = pygame.image.load("home_btn.jpg").convert()
+btn5 = pygame.transform.smoothscale(btn5, (btn5_w,btn5_h))
+
 
 
 #get rect from image buttons
@@ -47,6 +58,7 @@ btn2_rect = btn2.get_rect(topleft=(btn1_w_pos,height*0.67))
 btn3_rect = btn3.get_rect(topleft=(btn1_w_pos,height*0.84))
 
 btn4_rect = btn4.get_rect(topleft=(btn4_w_pos,0))
+btn5_rect = btn5.get_rect(topleft=(btn5_w_pos,0))
 
 
 '''
@@ -73,6 +85,10 @@ while running:
                  if btn1_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) or btn3_rect.collidepoint(event.pos) or btn4_rect.collidepoint(event.pos):
                       # running = False
                       home_btn_click = True
+             elif game_state == "game_page":
+                 if btn4_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) :
+                      # running = False
+                      game_btn_click = True
 
           elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
              if home_btn_click and btn1_rect.collidepoint(event.pos):       #already activated on the homepage
@@ -89,6 +105,9 @@ while running:
 
              elif home_btn_click and btn4_rect.collidepoint(event.pos):
                  home_btn_click = False
+                 running = False
+             elif game_btn_click and btn4_rect.collidepoint(event.pos):
+                 game_btn_click = False
                  running = False
                            
  
@@ -129,6 +148,8 @@ while running:
              pass
       
           screen.fill((255,255,255))#choose white temporal backgroud for refreshing the screen in the while loop
+          screen.blit(btn4,btn4_rect)
+          screen.blit(btn5,btn5_rect)
           pygame.draw.rect(screen,(0,200,150),player)  # .draw.rect(surface,color,Rect,width=0) -> Rect 
           pygame.display.flip()
 
