@@ -1,6 +1,6 @@
 import pygame
 pygame.init()
-width,height = 800,600
+width,height = 1500,800
 screen = pygame.display.set_mode((width,height))
 pygame.display.set_caption("level devil")
 clock = pygame.time.Clock()
@@ -8,40 +8,71 @@ clock = pygame.time.Clock()
 
 #statics setup 
 player = pygame.Rect(373,275,50,50)  # .Rect(x, y, width, height)
-player_speed = 10
+player_speed = 6
+
+#home page
+h_bg = pygame.image.load("home_bg.jpeg").convert()
+h_bg = pygame.transform.smoothscale(h_bg, (width,height))
+
+
+btn1_w = width/4 #200
+btn1_h = height/6.67 #90
+btn1_w_pos = (width/2)-(btn1_w/2)
+btn1 = pygame.image.load("single_btn.jpg").convert()
+btn1 = pygame.transform.smoothscale(btn1, (btn1_w,btn1_h))
+
+btn2 = pygame.image.load("double_btn.jpg").convert()
+btn2 = pygame.transform.smoothscale(btn2, (btn1_w,btn1_h))
+
+btn3 = pygame.image.load("quit_btn.jpg").convert()
+btn3 = pygame.transform.smoothscale(btn3, (btn1_w,btn1_h))
+
 
 
 
 running = True
+game_state = "home_page"
 
 #In loop
 while running:
       for event in pygame.event.get():
           if event.type == pygame.QUIT:
              running = False
-
-
-#keyboard logic event section
-      keys = pygame.key.get_pressed()
-      if keys[pygame.K_RIGHT] and player.right <= width :
-          player.x += player_speed
-          
-      elif keys[pygame.K_LEFT] and player.left >= 0 :
-          player.x -= player_speed
-
-      elif keys[pygame.K_UP] and player.top >= 0 :
-          player.y -= player_speed
-
-      elif keys[pygame.K_DOWN] and player.bottom <= height :
-          player.y += player_speed
-      else:
-          pass
       
-      screen.fill((255,255,255))#choose white temporal backgroud for refreshing the screen in the while loop
-      pygame.draw.rect(screen,(0,200,150),player)  # .draw.rect(surface,color,Rect,width=0) -> Rect 
-      pygame.display.flip()
 
-     #clock speed
+      if game_state == "home_page" :
+          screen.blit(h_bg, (0, 0))
+          screen.blit(btn1,(btn1_w_pos,height*0.5)) #(350,300) compare to 800,600 of surface
+          screen.blit(btn2,(btn1_w_pos,height*0.67)) #400_height
+          screen.blit(btn3,(btn1_w_pos,height*0.84)) #505_height
+          pygame.display.flip()
+          
+             
+
+
+      elif game_state == "game_page":
+
+          #keyboard logic event section
+          keys = pygame.key.get_pressed()
+          if keys[pygame.K_RIGHT] and player.right <= width :
+             player.x += player_speed
+          
+          elif keys[pygame.K_LEFT] and player.left >= 0 :
+             player.x -= player_speed
+
+          elif keys[pygame.K_UP] and player.top >= 0 :
+             player.y -= player_speed
+
+          elif keys[pygame.K_DOWN] and player.bottom <= height :
+             player.y += player_speed
+          else:
+             pass
+      
+          screen.fill((255,255,255))#choose white temporal backgroud for refreshing the screen in the while loop
+          pygame.draw.rect(screen,(0,200,150),player)  # .draw.rect(surface,color,Rect,width=0) -> Rect 
+          pygame.display.flip()
+
+      #clock speed
       clock.tick(60) 
 
 pygame.quit()
