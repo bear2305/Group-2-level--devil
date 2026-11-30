@@ -19,9 +19,15 @@ home_btn_click = False
 game_mode = "none"
 
 
+
 btn1_w = width/4 #200
 btn1_h = height/6.67 #90
 btn1_w_pos = (width/2)-(btn1_w/2)
+
+btn4_w = 80
+btn4_h = 50
+btn4_w_pos = width - btn4_w
+
 btn1 = pygame.image.load("single_btn.jpg").convert()
 btn1 = pygame.transform.smoothscale(btn1, (btn1_w,btn1_h))
 
@@ -31,10 +37,16 @@ btn2 = pygame.transform.smoothscale(btn2, (btn1_w,btn1_h))
 btn3 = pygame.image.load("quit_btn.jpg").convert()
 btn3 = pygame.transform.smoothscale(btn3, (btn1_w,btn1_h))
 
+btn4 = pygame.image.load("close_btn.jpg").convert()
+btn4 = pygame.transform.smoothscale(btn4, (80,50))
+
+
 #get rect from image buttons
-btn1_rect = btn1.get_rect(topleft=(btn1_w_pos,height*0.5))   #buttons position here update with get rect
+btn1_rect = btn1.get_rect(topleft=(btn1_w_pos,height*0.5))   #buttons position here updated with get rect
 btn2_rect = btn2.get_rect(topleft=(btn1_w_pos,height*0.67))
 btn3_rect = btn3.get_rect(topleft=(btn1_w_pos,height*0.84))
+
+btn4_rect = btn4.get_rect(topleft=(btn4_w_pos,0))
 
 
 '''
@@ -58,7 +70,7 @@ while running:
          #pygame.MOUSEBUTTONDOWN (click without release ) and event.button == 1 (left click) 
           elif event.type ==  pygame.MOUSEBUTTONDOWN and event.button == 1 :
              if game_state == "home_page":
-                 if btn1_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) or btn3_rect.collidepoint(event.pos) :
+                 if btn1_rect.collidepoint(event.pos) or btn2_rect.collidepoint(event.pos) or btn3_rect.collidepoint(event.pos) or btn4_rect.collidepoint(event.pos):
                       # running = False
                       home_btn_click = True
 
@@ -75,7 +87,9 @@ while running:
                  home_btn_click = False
                  running = False
 
-
+             elif home_btn_click and btn4_rect.collidepoint(event.pos):
+                 home_btn_click = False
+                 running = False
                            
  
         
@@ -89,6 +103,8 @@ while running:
           screen.blit(btn1,btn1_rect) #(350,300) compare to 800,600 of surface
           screen.blit(btn2,btn2_rect) #400_height
           screen.blit(btn3,btn3_rect) #505_height
+          screen.blit(btn4,btn4_rect)
+
           pygame.display.flip()
           
              
