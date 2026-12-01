@@ -61,6 +61,73 @@ btn4_rect = btn4.get_rect(topleft=(btn4_w_pos,0))
 btn5_rect = btn5.get_rect(topleft=(btn5_w_pos,0))
 
 
+
+#i have sounds at same directory :
+# "homepage_bg_music.wav"
+# "jump.mp3"
+# "explosion.wav"
+# "entered_door.wav"
+# "footstep.mp3
+
+#and player 2 should have two split screen with two player running to the door and the thr small screen the map of the whole  area inbetwwen and at the bottom like what the assignmet says  
+
+
+
+
+#GAME SPRITES
+#tile1 in run is standing
+blue_player_standing =  pygame.image.load("sprites/blue-run/tile1.png").convert_alpha() #blue player only for single player 
+red_player_standing =  pygame.image.load("sprites/red-run/tile1.png").convert_alpha() #blue vs red on double player
+game_door_image =  pygame.image.load("door.png").convert_alpha() 
+
+blue_run_frames = [
+    pygame.image.load("sprites/blue-run/tile2.png").convert_alpha(),
+    pygame.image.load("sprites/blue-run/tile3.png").convert_alpha(),
+    pygame.image.load("sprites/blue-run/tile4.png").convert_alpha(),
+    pygame.image.load("sprites/blue-run/tile5.png").convert_alpha(),
+    pygame.image.load("sprites/blue-run/tile6.png").convert_alpha(),
+    pygame.image.load("sprites/blue-run/tile7.png").convert_alpha()
+]
+
+red_run_frames = [
+    pygame.image.load("sprites/red-run/tile2.png").convert_alpha(),
+    pygame.image.load("sprites/red-run/tile3.png").convert_alpha(),
+    pygame.image.load("sprites/red-run/tile4.png").convert_alpha(),
+    pygame.image.load("sprites/red-run/tile5.png").convert_alpha(),
+    pygame.image.load("sprites/red-run/tile6.png").convert_alpha(),
+    pygame.image.load("sprites/red-run/tile7.png").convert_alpha()
+]
+
+blue_jump_frames = [
+    pygame.image.load("sprites/blue-jump/tile1.png").convert_alpha(),
+    pygame.image.load("sprites/blue-jump/tile2.png").convert_alpha(),
+    pygame.image.load("sprites/blue-jump/tile3.png").convert_alpha(),
+    pygame.image.load("sprites/blue-jump/tile4.png").convert_alpha(),
+    pygame.image.load("sprites/blue-jump/tile5.png").convert_alpha()
+]
+
+red_jump_frames = [
+    pygame.image.load("sprites/red-jump/tile1.png").convert_alpha(),
+    pygame.image.load("sprites/red-jump/tile2.png").convert_alpha(),
+    pygame.image.load("sprites/red-jump/tile3.png").convert_alpha(),
+    pygame.image.load("sprites/red-jump/tile4.png").convert_alpha(),
+    pygame.image.load("sprites/red-jump/tile5.png").convert_alpha()
+]
+
+different_blocks = [
+    pygame.image.load("sprites/blocks/tile1.png").convert_alpha(),
+    pygame.image.load("sprites/blocks/tile2.png").convert_alpha(),
+    pygame.image.load("sprites/blocks/tile3.png").convert_alpha(),
+    pygame.image.load("sprites/blocks/tile4.png").convert_alpha(),
+    pygame.image.load("sprites/blocks/tile5.png").convert_alpha()
+]
+
+
+
+
+
+
+
 '''
 EXAMPLE
 
