@@ -4,7 +4,7 @@ import os
 import random
 
 pygame.init()
-width, height = 1500, 800  # old 800,600 currently 1500,800
+width, height = 1500, 800  # old 800,600 currently 1500,800 WINDOWS 1190 x 700
 screen = pygame.display.set_mode((width, height))
 pygame.display.set_caption("level devil")
 clock = pygame.time.Clock()
